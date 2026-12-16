@@ -16,21 +16,21 @@ require (
 	github.com/go-macos/multitouch v0.3.0
 	github.com/go-macos/objc v0.13.0
 	github.com/go-macos/pointer v0.3.0
-	github.com/go-macos/screencapture v0.2.0
+	github.com/go-macos/screencapture v0.3.0
 	github.com/go-macos/virtualdisplay v0.5.0
 	github.com/go-mswin/screencapture v0.4.0
 	github.com/go-viture/beast v0.5.0
 	github.com/go-viture/luma v0.4.0
 	github.com/go-widgets/mvvm v0.15.0
 	github.com/go-widgets/painter v0.22.0
-	github.com/go-widgets/toolkit v0.423.0
+	github.com/go-widgets/toolkit v0.433.1
 	github.com/go-widgets/tray v0.18.1
 	github.com/go-widgets/window v0.113.0
 	github.com/go-xrkit/android v0.20.3
 	github.com/go-xrkit/depth3d v0.3.0
 	github.com/go-xrkit/xrkit v0.21.1
-	github.com/hashicorp/hcl/v2 v2.25.0
-	github.com/zclconf/go-cty v1.20.0
+	github.com/hashicorp/hcl/v2 v2.26.0
+	github.com/zclconf/go-cty v1.20.1
 )
 
 require (
@@ -42,7 +42,7 @@ require (
 	github.com/ebitengine/purego v0.11.3 // indirect
 	github.com/go-crdt/crdt v0.59.0 // indirect
 	github.com/go-freedesktop/x11 v0.3.0 // indirect
-	github.com/go-gfx/gfx v0.44.0 // indirect
+	github.com/go-gfx/gfx v0.45.0 // indirect
 	github.com/go-gfx/gpu2d v0.11.0 // indirect
 	github.com/go-gfx/vulkan v0.2.1 // indirect
 	github.com/go-gtk/gtk4 v0.16.0 // indirect
