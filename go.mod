@@ -6,12 +6,12 @@ require (
 	github.com/go-appdirs/outdir v0.3.0
 	github.com/go-freedesktop/screencast v0.3.0
 	github.com/go-macos/accessibility v0.6.1
-	github.com/go-macos/appbundle v0.6.0
+	github.com/go-macos/appbundle v0.7.0
 	github.com/go-macos/appicon v0.5.0
 	github.com/go-macos/avfoundation v0.13.0
 	github.com/go-macos/brightness v0.3.0
 	github.com/go-macos/coreaudio v0.4.0
-	github.com/go-macos/hotkey v0.11.0
+	github.com/go-macos/hotkey v0.12.0
 	github.com/go-macos/iokit v0.14.0
 	github.com/go-macos/multitouch v0.3.0
 	github.com/go-macos/objc v0.13.0
@@ -23,7 +23,7 @@ require (
 	github.com/go-viture/luma v0.4.0
 	github.com/go-widgets/mvvm v0.15.0
 	github.com/go-widgets/painter v0.22.0
-	github.com/go-widgets/toolkit v0.433.1
+	github.com/go-widgets/toolkit v0.437.0
 	github.com/go-widgets/tray v0.18.1
 	github.com/go-widgets/window v0.113.0
 	github.com/go-xrkit/android v0.20.3
