@@ -7,6 +7,7 @@ package desk
 import (
 	"context"
 	"errors"
+	"fmt"
 
 	"testing"
 	"time"
@@ -174,4 +175,67 @@ func TestResumeOnlyTakesTheOneAndTakesItFromTheSameList(t *testing.T) {
 	if got := ResumeOnly(nil); got != nil {
 		t.Errorf("with nothing bound the resting claim is %v, want none", got)
 	}
+}
+
+// TestAKeyPicksTheGlassesBackUp: the resting wait holds ONE shortcut, and a
+// press of it ends the rest. The claim is replaced, because pressing a key the
+// machine owns is not something a test can do.
+func TestAKeyPicksTheGlassesBackUp(t *testing.T) {
+	keys := make(chan Action, 1)
+	keys <- ActionPause
+	released := false
+	var asked []Shortcut
+	old := claimResume
+	claimResume = func(list []Shortcut, _ *hotkey.Options) (<-chan Action, string, func()) {
+		asked = list
+		return keys, "pause: F8", func() { released = true }
+	}
+	defer func() { claimResume = old }()
+
+	var said []string
+	err := rest(context.Background(), AwaitOptions{
+		Resume: []Shortcut{{hotkey.Combo{Key: hotkey.KeyP}, ActionPause, ""}},
+	}, func(f string, a ...any) { said = append(said, fmt.Sprintf(f, a...)) })
+	if !errors.Is(err, ErrAwaitResume) {
+		t.Fatalf("a press of the resume key ended the rest with %v", err)
+	}
+	if len(asked) != 1 || !released {
+		t.Errorf("asked %v, released %v: want one claim, given back", asked, released)
+	}
+	if len(said) != 2 {
+		t.Errorf("the wait said %q, want the legend and the line about the menu bar", said)
+	}
+}
+
+// TestTheGalleryClaimsBareKeysAndNoNeighbour pins the two options that make the
+// gallery's keys safe: bare keys are asked for, and no ladder may substitute.
+func TestTheGalleryClaimsBareKeysAndNoNeighbour(t *testing.T) {
+	var got *hotkey.Options
+	var asked []Shortcut
+	old := claimGlobal
+	claimGlobal = func(list []Shortcut, o *hotkey.Options) *Hotkeys {
+		asked, got = list, o
+		return old(nil, o)
+	}
+	defer func() { claimGlobal = old }()
+
+	h := ClaimGallery()
+	defer func() { _ = h.Close() }()
+	if got == nil || !got.BareKey || got.Ladder == nil || len(got.Ladder) != 0 {
+		t.Errorf("the gallery claimed with %+v, want BareKey and an empty, non-nil Ladder", got)
+	}
+	if len(asked) != len(GalleryShortcuts()) {
+		t.Errorf("the gallery claimed %d keys, want %d", len(asked), len(GalleryShortcuts()))
+	}
+}
+
+// TestTheRealResumeClaimGivesBackWhatItTook runs the unreplaced claim with
+// nothing to claim, which takes no key from the machine.
+func TestTheRealResumeClaimGivesBackWhatItTook(t *testing.T) {
+	c, described, release := claimResume(nil, nil)
+	if c == nil {
+		t.Error("the claim has no channel of presses")
+	}
+	_ = described
+	release()
 }

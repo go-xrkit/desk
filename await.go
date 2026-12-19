@@ -366,11 +366,11 @@ func rest(ctx context.Context, opt AwaitOptions, logf func(string, ...any)) erro
 	// that ended is a session whose shortcuts were closed.
 	var keys <-chan Action
 	if len(opt.Resume) > 0 {
-		hk := ClaimGlobal(opt.Resume, opt.Hotkeys)
-		defer func() { _ = hk.Close() }()
-		keys = hk.C()
-		if s := hk.Describe(); s != "" {
-			logf("while the glasses are down:\n%s", s)
+		c, described, release := claimResume(opt.Resume, opt.Hotkeys)
+		defer release()
+		keys = c
+		if described != "" {
+			logf("while the glasses are down:\n%s", described)
 		}
 	}
 	logf("the glasses are down; the menu bar or that key picks them up")

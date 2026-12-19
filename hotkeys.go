@@ -311,7 +311,7 @@ func GalleryShortcuts() []Shortcut {
 // unclaimed rather than becoming ⇧← , which is a selection in every text field
 // on the machine.
 func ClaimGallery() *Hotkeys {
-	return ClaimGlobal(GalleryShortcuts(), &hotkey.Options{
+	return claimGlobal(GalleryShortcuts(), &hotkey.Options{
 		BareKey: true,
 		Ladder:  []hotkey.Modifier{}, // deliberately empty: no neighbour is acceptable
 	})

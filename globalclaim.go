@@ -59,6 +59,19 @@ func ClaimGlobal(list []Shortcut, opts *hotkey.Options) *Hotkeys {
 	return h
 }
 
+// claimGlobal is [ClaimGlobal], replaceable by a test that must see what a
+// caller asks for without taking keys from the machine running it.
+var claimGlobal = ClaimGlobal
+
+// claimResume claims the resting wait's shortcut and returns what the wait needs
+// of it: the presses, the description to log, and the way to give it back. A
+// test replaces it to press the key itself, which a library-owned [Hotkeys]
+// cannot be made to do.
+var claimResume = func(list []Shortcut, opts *hotkey.Options) (<-chan Action, string, func()) {
+	hk := ClaimGlobal(list, opts)
+	return hk.C(), hk.Describe(), func() { _ = hk.Close() }
+}
+
 // AskedFor is the combinations a shortcut list NAMES, as a map by action.
 //
 // For a menu that has no session yet: it is built once for the process and
