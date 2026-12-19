@@ -53,8 +53,8 @@ github.com/go-macos/coreaudio v0.4.0 h1:H6H//QtdQMG0MBAsnm+ExbKvCyGsFyS7WL0K7IPy
 github.com/go-macos/coreaudio v0.4.0/go.mod h1:6Xxc9CybowksGGqJFabtttntz+jrs2RwBeg8Nc33aSI=
 github.com/go-macos/coreml v0.3.0 h1:mjPjbmLs04P3gcSJjl5g/56vmLcVF2/EZcsVC/I+bL4=
 github.com/go-macos/coreml v0.3.0/go.mod h1:q/3mlZatF2e+Jv8LyeN3sJw6E3iHKtsROl/fZmGhsYk=
-github.com/go-macos/hotkey v0.11.0 h1:G0AAPpS9dcRx0d0M5ssPvW+e2bCDUQ3fw/mzxozquRI=
-github.com/go-macos/hotkey v0.11.0/go.mod h1:YJU1Lsn8JQboZ21FsvenQJTyuQa6nlRBmmjAkWMkSow=
+github.com/go-macos/hotkey v0.12.0 h1:8dfzXKxfpFsvlmjykb7CLeLWC4MolJCCOflO96kVdvo=
+github.com/go-macos/hotkey v0.12.0/go.mod h1:TAvwC5MRVNSvG9/t9hXZxMfflF/FWkmtM8vDbrK/MqA=
 github.com/go-macos/iokit v0.14.0 h1:TVwBDbHSvCoJ+LgLQODLcTAJmwebDmf0bZ9LDsOvXZ0=
 github.com/go-macos/iokit v0.14.0/go.mod h1:mICeLNCQgXiQ5LOqhTD948UbTRqkoO0GdRn1hN9rnPc=
 github.com/go-macos/metal v0.7.0 h1:c/ymPqCzoLcDxcZ3i6cNSgOScsOlIz4yVbik5asVp+w=

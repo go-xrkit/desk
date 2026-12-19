@@ -7,6 +7,7 @@ package desk
 import (
 	"context"
 	"errors"
+	"fmt"
 
 	"testing"
 	"time"
@@ -156,38 +157,6 @@ func TestPuttingThemDownWorksFromEitherGalleryToo(t *testing.T) {
 	}
 }
 
-// TestAKeyPicksTheGlassesBackUp: the resting wait holds one shortcut, and it
-// is the one that ends the rest.
-//
-// ⛔ HALF A SWITCH IS THE DEFECT. Putting the glasses down releases every
-// shortcut, which is what a person means by putting them down -- so without
-// this the key that stopped the ribbon could never start it, and the menu bar
-// would be the only way back.
-func TestAKeyPicksTheGlassesBackUp(t *testing.T) {
-	// The existing fake claim, and a press the moment it is asked for.
-	claimedIt := make(chan struct{})
-	withRegister(t, func(c hotkey.Combo, _ *hotkey.Options) (claimed, error) {
-		f := &fakeClaim{got: c, want: c, ch: make(chan hotkey.Event, 1)}
-		f.press()
-		close(claimedIt)
-		return f, nil
-	})
-
-	_, err := Await(context.Background(), AwaitOptions{
-		List:    func() ([]glasses.Display, error) { return []glasses.Display{theGlasses}, nil },
-		Resting: true,
-		Resume:  []Shortcut{{hotkey.Combo{Key: hotkey.KeyISOSection}, ActionPause, ""}},
-	})
-	if !errors.Is(err, ErrAwaitResume) {
-		t.Fatalf("the key did not pick the glasses up: %v", err)
-	}
-	select {
-	case <-claimedIt:
-	default:
-		t.Error("the resting wait never claimed the shortcut")
-	}
-}
-
 // TestResumeOnlyTakesTheOneAndTakesItFromTheSameList.
 //
 // ⛔ TWO LISTS WOULD BE TWO ANSWERS TO ONE QUESTION. A settings file that moves
@@ -206,4 +175,67 @@ func TestResumeOnlyTakesTheOneAndTakesItFromTheSameList(t *testing.T) {
 	if got := ResumeOnly(nil); got != nil {
 		t.Errorf("with nothing bound the resting claim is %v, want none", got)
 	}
+}
+
+// TestAKeyPicksTheGlassesBackUp: the resting wait holds ONE shortcut, and a
+// press of it ends the rest. The claim is replaced, because pressing a key the
+// machine owns is not something a test can do.
+func TestAKeyPicksTheGlassesBackUp(t *testing.T) {
+	keys := make(chan Action, 1)
+	keys <- ActionPause
+	released := false
+	var asked []Shortcut
+	old := claimResume
+	claimResume = func(list []Shortcut, _ *hotkey.Options) (<-chan Action, string, func()) {
+		asked = list
+		return keys, "pause: F8", func() { released = true }
+	}
+	defer func() { claimResume = old }()
+
+	var said []string
+	err := rest(context.Background(), AwaitOptions{
+		Resume: []Shortcut{{hotkey.Combo{Key: hotkey.KeyP}, ActionPause, ""}},
+	}, func(f string, a ...any) { said = append(said, fmt.Sprintf(f, a...)) })
+	if !errors.Is(err, ErrAwaitResume) {
+		t.Fatalf("a press of the resume key ended the rest with %v", err)
+	}
+	if len(asked) != 1 || !released {
+		t.Errorf("asked %v, released %v: want one claim, given back", asked, released)
+	}
+	if len(said) != 2 {
+		t.Errorf("the wait said %q, want the legend and the line about the menu bar", said)
+	}
+}
+
+// TestTheGalleryClaimsBareKeysAndNoNeighbour pins the two options that make the
+// gallery's keys safe: bare keys are asked for, and no ladder may substitute.
+func TestTheGalleryClaimsBareKeysAndNoNeighbour(t *testing.T) {
+	var got *hotkey.Options
+	var asked []Shortcut
+	old := claimGlobal
+	claimGlobal = func(list []Shortcut, o *hotkey.Options) *Hotkeys {
+		asked, got = list, o
+		return old(nil, o)
+	}
+	defer func() { claimGlobal = old }()
+
+	h := ClaimGallery()
+	defer func() { _ = h.Close() }()
+	if got == nil || !got.BareKey || got.Ladder == nil || len(got.Ladder) != 0 {
+		t.Errorf("the gallery claimed with %+v, want BareKey and an empty, non-nil Ladder", got)
+	}
+	if len(asked) != len(GalleryShortcuts()) {
+		t.Errorf("the gallery claimed %d keys, want %d", len(asked), len(GalleryShortcuts()))
+	}
+}
+
+// TestTheRealResumeClaimGivesBackWhatItTook runs the unreplaced claim with
+// nothing to claim, which takes no key from the machine.
+func TestTheRealResumeClaimGivesBackWhatItTook(t *testing.T) {
+	c, described, release := claimResume(nil, nil)
+	if c == nil {
+		t.Error("the claim has no channel of presses")
+	}
+	_ = described
+	release()
 }
