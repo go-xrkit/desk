@@ -13,6 +13,7 @@ import (
 	"strings"
 
 	"github.com/go-macos/hotkey"
+	"github.com/go-macos/hotkey/shortcuts"
 	"github.com/hashicorp/hcl/v2"
 	"github.com/hashicorp/hcl/v2/gohcl"
 	"github.com/hashicorp/hcl/v2/hclparse"
@@ -201,11 +202,10 @@ type ConfigGlasses struct {
 // a stock macOS, so the gallery always falls back — and ⌃⌥⌘Space is both freer
 // on a typical machine and easier to hold than ⌥⇧⌘Space, which puts three
 // modifiers under one hand.
-var DefaultLadder = []hotkey.Modifier{
-	hotkey.Control,
-	hotkey.Shift,
-	hotkey.Control | hotkey.Shift,
-}
+//
+// The one the library ships, [shortcuts.DefaultLadder], so that every
+// application built on go-macos/hotkey falls back the same way.
+var DefaultLadder = shortcuts.DefaultLadder()
 
 // LoadConfig reads [ConfigPath]. A file that is not there is not an error: it
 // means every default stands.

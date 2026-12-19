@@ -11,7 +11,7 @@ require (
 	github.com/go-macos/avfoundation v0.13.0
 	github.com/go-macos/brightness v0.3.0
 	github.com/go-macos/coreaudio v0.4.0
-	github.com/go-macos/hotkey v0.11.0
+	github.com/go-macos/hotkey v0.12.0
 	github.com/go-macos/iokit v0.14.0
 	github.com/go-macos/multitouch v0.3.0
 	github.com/go-macos/objc v0.13.0
