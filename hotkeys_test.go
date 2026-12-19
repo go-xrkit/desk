@@ -299,4 +299,3 @@ func TestClaimGlobalOnAnEmptyListIsUsable(t *testing.T) {
 		t.Errorf("moved %q from nothing", m)
 	}
 }
-
