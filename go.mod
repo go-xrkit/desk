@@ -21,9 +21,9 @@ require (
 	github.com/go-mswin/screencapture v0.4.0
 	github.com/go-viture/beast v0.5.0
 	github.com/go-viture/luma v0.4.0
-	github.com/go-widgets/mvvm v0.15.0
+	github.com/go-widgets/mvvm v0.16.0
 	github.com/go-widgets/painter v0.22.0
-	github.com/go-widgets/toolkit v0.440.1
+	github.com/go-widgets/toolkit v0.440.6
 	github.com/go-widgets/tray v0.18.1
 	github.com/go-widgets/window v0.113.0
 	github.com/go-xrkit/android v0.20.3
